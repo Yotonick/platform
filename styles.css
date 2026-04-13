@@ -1,108 +1,196 @@
 :root {
-  color-scheme: dark;
-  --bg: #050505;
-  --panel: rgba(15, 15, 15, 0.88);
-  --text: #d8d8d8;
-  --muted: #9a9a9a;
-  --accent: #f0f0f0;
+  --bg: #0f1115;
+  --panel: #181c23;
+  --border: #2a3240;
+  --text: #e7edf7;
+  --muted: #9eadc2;
+  --accent: #7fb2ff;
+  --danger: #ff6868;
+  --good: #7fe3aa;
 }
 
 * {
   box-sizing: border-box;
 }
 
-html,
 body {
   margin: 0;
-  min-height: 100%;
-  background: radial-gradient(circle at 20% 10%, #1f1f1f, #050505 60%);
+  background: radial-gradient(circle at top, #1c212c, #0b0d12 60%);
   color: var(--text);
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-}
-
-body {
-  display: grid;
-  place-items: center;
+  font-family: Inter, "Segoe UI", system-ui, sans-serif;
   padding: 16px;
 }
 
-.game-shell {
-  width: min(96vw, 1280px);
-  position: relative;
-  border: 1px solid #2a2a2a;
-  box-shadow: 0 16px 56px rgba(0, 0, 0, 0.6);
-  background: #090909;
+.app {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  gap: 14px;
 }
 
-canvas {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  display: block;
-  image-rendering: auto;
+.topbar,
+.case-panel,
+.odds,
+.inventory {
+  background: linear-gradient(180deg, #1a1f28, #121721);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
 }
 
-.hud {
-  position: absolute;
-  inset: 10px 12px auto;
-  z-index: 10;
+.topbar {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   gap: 12px;
-  pointer-events: none;
-  font-size: clamp(12px, 1.4vw, 16px);
-  color: #c5c5c5;
-  text-shadow: 0 1px 1px #000;
 }
 
-.overlay {
-  position: absolute;
-  inset: 0;
-  z-index: 20;
-  background: linear-gradient(160deg, rgba(8, 8, 8, 0.95), rgba(14, 14, 14, 0.94));
-  display: grid;
-  place-content: center;
-  gap: 14px;
-  padding: clamp(20px, 3vw, 48px);
-  text-align: center;
-}
-
-.overlay h1,
-.overlay h2 {
+h1,
+h2,
+h3,
+p {
   margin: 0;
-  font-size: clamp(26px, 4.3vw, 48px);
-  letter-spacing: 1.5px;
-  color: var(--accent);
 }
 
-.overlay p,
-.overlay li {
-  max-width: 72ch;
-  color: #b8b8b8;
-  line-height: 1.5;
-  margin: 0 auto;
+.stats {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  color: var(--muted);
 }
 
-.overlay ul {
-  text-align: left;
-  margin: 0 auto;
+.stats strong {
+  color: var(--text);
+}
+
+.case-panel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.case-card,
+.drop-view {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  display: grid;
+  gap: 10px;
+}
+
+.drop-slot {
+  min-height: 120px;
+  border: 1px dashed #3c475a;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  padding: 10px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.drop-slot.empty {
+  color: var(--muted);
 }
 
 button {
-  justify-self: center;
-  border: 1px solid #5f5f5f;
-  color: #efefef;
-  background: #171717;
-  border-radius: 6px;
-  padding: 12px 22px;
+  background: #2b65c8;
+  color: #fff;
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 12px;
   cursor: pointer;
-  transition: all 180ms ease;
+  font-weight: 600;
 }
 
 button:hover {
-  background: #efefef;
-  color: #070707;
+  filter: brightness(1.1);
 }
 
-.hidden {
-  display: none;
+button.secondary {
+  background: #2a3444;
+}
+
+button.danger {
+  background: #8d2f2f;
+}
+
+.odds ul {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 8px;
+}
+
+.odds li {
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  font-size: 14px;
+}
+
+.inventory-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.inventory-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 10px;
+}
+
+.item-card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #131923;
+  padding: 8px;
+}
+
+.item-card label {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 8px;
+  align-items: center;
+}
+
+.item-card .weapon,
+.item-card .skin {
+  grid-column: 2;
+}
+
+.item-card .wear,
+.item-card .price {
+  grid-column: 2;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.rarity-consumer { border-left: 4px solid #b6d1ff; }
+.rarity-industrial { border-left: 4px solid #7fb2ff; }
+.rarity-mil-spec { border-left: 4px solid #5d69ff; }
+.rarity-restricted { border-left: 4px solid #994fff; }
+.rarity-classified { border-left: 4px solid #e84fd9; }
+.rarity-covert { border-left: 4px solid #ff5f5f; }
+.rarity-special { border-left: 4px solid #ffc14d; }
+
+@media (max-width: 840px) {
+  .case-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .topbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
 }
