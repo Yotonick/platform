@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Тонкая Грань Сна</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <header class="hud" id="hud">
+        <div id="chapterLabel">Глава I — Падение</div>
+        <div id="hintLabel">A/D — движение • Space/W — прыжок • E — взаимодействие • R — рестарт</div>
+      </header>
+      <canvas id="game" width="1280" height="720" aria-label="Игра в стиле Limbo"></canvas>
+      <section class="overlay" id="overlay">
+        <h1>Тонкая Грань Сна</h1>
+        <p>
+          Подросток застрял между кошмаром и реальностью. Тишина вокруг — единственная подсказка.
+          Пройди через мрак, собери обрывки памяти и найди путь к свету.
+        </p>
+        <ul>
+          <li>Без боя, только движение, физика и ловушки.</li>
+          <li>Редкие философские реплики в ключевых точках.</li>
+          <li>Ч/б атмосфера с мягким зерном и туманом.</li>
+        </ul>
+        <button id="startBtn">Начать сон</button>
+      </section>
+      <section class="overlay end hidden" id="endOverlay">
+        <h2>Пробуждение</h2>
+        <p id="endText"></p>
+        <button id="restartBtn">Начать заново</button>
+      </section>
+    </main>
+    <script type="module" src="game.js"></script>
+  </body>
+</html>
